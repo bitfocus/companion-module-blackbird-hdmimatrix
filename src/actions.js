@@ -1,93 +1,37 @@
-const { arrayOf } = require('./utils')
+import { INPUT_CHOICES, OFF_ON_CHOICES, OUTPUT_CHOICES, OUTPUT_OR_SELECTED_CHOICES, SELECTED_OUTPUT } from './ports.js'
 
-module.exports = {
-	initActions() {
-		const actions = {}
-		const outputPorts = arrayOf(this.state.model.videoOutputs, 1).map((index) => ({
-			id: index,
-			label: `Output ${String.fromCharCode(index + 64)}`,
-		}))
-		const inputPorts = arrayOf(this.state.model.videoInputs, 1).map((index) => ({ id: index, label: `Input ${index}` }))
-
-		actions.setPort = {
-			label: 'Set Port',
+export function getActions(instance) {
+	const dropdown = (id, label, choices, initial) => ({ type: 'dropdown', id, label, default: initial, choices })
+	return {
+		setPort: {
+			name: 'Set Port',
 			options: [
-				{
-					type: 'dropdown',
-					label: 'Output Port',
-					id: 'outputPort',
-					choices: [...outputPorts, { id: 0, label: 'Selected Output' }],
-					default: 1,
-				},
-				{
-					type: 'dropdown',
-					label: 'Input Port',
-					id: 'inputPort',
-					choices: inputPorts,
-					default: 1,
-				},
-			],
-			callback: ({ options: { inputPort, outputPort } }) => {
-				const selectedOutput = outputPort === 0 ? this.state.variables.selectedOutput.value : outputPort
-				this.setPort(inputPort, selectedOutput)
-			},
-		}
-
-		actions.selectOutput = {
-			label: 'Select Output',
-			options: [
-				{
-					type: 'dropdown',
-					label: 'Output Port',
-					id: 'outputPort',
-					choices: outputPorts,
-					default: 1,
-				},
+				dropdown('outputPort', 'Output Port', OUTPUT_OR_SELECTED_CHOICES, 1),
+				dropdown('inputPort', 'Input Port', INPUT_CHOICES, 1),
 			],
 			callback: ({ options }) => {
-				this.updateVariable('selectedOutput', options.outputPort)
-				this.checkFeedbacks()
+				const output = Number(options.outputPort)
+				instance.device?.setPort(
+					Number(options.inputPort),
+					output === SELECTED_OUTPUT ? instance.selectedOutput : output,
+				)
 			},
-		}
-
-		actions.setBeep = {
-			label: 'Set Beep',
-			options: [
-				{
-					type: 'dropdown',
-					label: 'Beep Status',
-					id: 'beep',
-					choices: [
-						{ id: 0, label: 'Off' },
-						{ id: 1, label: 'On' },
-					],
-					default: 0,
-				},
-			],
-			callback: ({ options }) => {
-				this.setBeep(options.beep === 1)
-			},
-		}
-
-		actions.setPower = {
-			label: 'Set Power',
-			options: [
-				{
-					type: 'dropdown',
-					label: 'Power Status',
-					id: 'power',
-					choices: [
-						{ id: 0, label: 'Off' },
-						{ id: 1, label: 'On' },
-					],
-					default: 0,
-				},
-			],
-			callback: ({ options }) => {
-				this.setPower(options.power === 1)
-			},
-		}
-
-		this.setActions(actions)
-	},
+		},
+		selectOutput: {
+			name: 'Select Output',
+			description: 'Choose the output for actions that use "Selected Output"',
+			options: [dropdown('outputPort', 'Output Port', OUTPUT_CHOICES, 1)],
+			callback: ({ options }) => instance.selectOutput(Number(options.outputPort)),
+		},
+		setBeep: {
+			name: 'Set Beep',
+			options: [dropdown('beep', 'Beep', OFF_ON_CHOICES, 0)],
+			callback: ({ options }) => instance.device?.setBeep(Number(options.beep) === 1),
+		},
+		setPower: {
+			name: 'Set Power',
+			options: [dropdown('power', 'Power', OFF_ON_CHOICES, 0)],
+			callback: ({ options }) => instance.device?.setPower(Number(options.power) === 1),
+		},
+	}
 }
