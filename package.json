@@ -1,41 +1,34 @@
 {
 	"name": "blackbird-hdmimatrix",
-	"version": "1.0.3",
-	"description": "Backbird HDMI Matrix module for Companion",
-	"manufacturer": "Blackbird",
-	"product": [
-		"HDMI Matrix"
-	],
-	"shortname": "hdmimatrix",
-	"main": "src/index.js",
+	"version": "2.0.0",
+	"main": "src/main.js",
+	"type": "module",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
-		"eslint": "eslint",
-		"prettier": "prettier",
-		"semantic-release": "semantic-release"
+		"format": "prettier -w .",
+		"package": "companion-module-build",
+		"test": "node --test"
+	},
+	"author": "JohnnyEstilles <johnny@estilles.com>",
+	"license": "MIT",
+	"homepage": "https://github.com/bitfocus/companion-module-blackbird-hdmimatrix#readme",
+	"bugs": {
+		"url": "https://github.com/bitfocus/companion-module-blackbird-hdmimatrix/issues"
 	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/bitfocus/companion-module-blackbird-hdmimatrix.git"
 	},
-	"keywords": [
-		"keyword"
-	],
-	"author": "JohnnyEstilles <johnny@estilles.com>",
-	"license": "MIT",
+	"engines": {
+		"node": "^26",
+		"yarn": "^4"
+	},
 	"dependencies": {
-		"got": "^11.8.5"
+		"@companion-module/base": "~2.2.2"
 	},
 	"devDependencies": {
-		"@semantic-release/changelog": "^6.0.1",
-		"@semantic-release/git": "^10.0.1",
-		"eslint": "^8.1.0",
-		"prettier": "^2.4.1",
-		"semantic-release": "^18.0.0"
+		"@companion-module/tools": "^3.2.2",
+		"prettier": "^3.9.9"
 	},
-	"homepage": "https://github.com/bitfocus/companion-module-blackbird-hdmimatrix#readme",
-	"bugs": {
-		"url": "https://github.com/bitfocus/companion-module-blackbird-hdmimatrix/issues"
-	},
-	"api_version": "1.0.0"
+	"prettier": "@companion-module/tools/.prettierrc.json",
+	"packageManager": "yarn@4.18.1"
 }

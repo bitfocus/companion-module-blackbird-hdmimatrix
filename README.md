@@ -1,17 +1,16 @@
 # companion-module-blackbird-hdmimatrix
 
-![Build](https://img.shields.io/github/workflow/status/bitfocus/companion-module-blackbird-hdmimatrix/Release)
-![Version](https://img.shields.io/github/package-json/v/bitfocus/companion-module-blackbird-hdmimatrix)
+Bitfocus Companion module. Controls the Blackbird HDMI Matrix 8x8 4K 60Hz HDR from Monoprice.
 
-This module will allow you to control a [Monoprice](https://www.monoprice.com/) Blackbird™ HDMI Matrix from an Elgato Stream Deck using Bitfocus Companion.
+See [HELP.md](./companion/HELP.md), [CHANGELOG.md](./companion/CHANGELOG.md) and [LICENSE](./LICENSE).
 
-Has only been tested with the following models. Although it may work with other Blackbird™ HDMI Matrix models with the TCP/IP Web based GUI.
+## Development
 
-- Blackbird™ HDMI Matrix 8x8 4K 60HZ HDR P/N 24180
-- Blackbird™ HDMI Matrix 8x8 4K 60HZ HDR P/N 39665
+Requires Node.js 26 and Yarn 4 (via corepack).
 
-You can find sample a Companion configuration file [here](https://estill.es/companion-blackbird-hdmimatrix-config).
-
-![Sample Configuration File](assets/blackbird-hdmimatrix-sample-config-v2.png)
-
-See [HELP.md](./HELP.md) and [LICENSE](./LICENSE)
+```sh
+yarn install
+yarn format    # prettier
+yarn test
+yarn package   # build the module package
+```

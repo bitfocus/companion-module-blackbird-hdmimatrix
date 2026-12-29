@@ -1,0 +1,28 @@
+{
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"type": "connection",
+	"id": "blackbird-hdmimatrix",
+	"name": "blackbird-hdmimatrix",
+	"shortname": "HDMI Matrix",
+	"description": "Controls the Blackbird HDMI Matrix 8x8 4K 60Hz HDR from Monoprice",
+	"version": "0.0.0",
+	"license": "MIT",
+	"repository": "git+https://github.com/bitfocus/companion-module-blackbird-hdmimatrix.git",
+	"bugs": "https://github.com/bitfocus/companion-module-blackbird-hdmimatrix/issues",
+	"maintainers": [
+		{
+			"name": "JohnnyEstilles",
+			"email": "johnny@estilles.com"
+		}
+	],
+	"runtime": {
+		"type": "node26",
+		"api": "nodejs-ipc",
+		"apiVersion": "0.0.0",
+		"entrypoint": "../src/main.js"
+	},
+	"legacyIds": [],
+	"manufacturer": "Blackbird",
+	"products": ["HDMI Matrix 8x8 4K 60Hz HDR (39665)"],
+	"keywords": ["HDMI", "Matrix", "Monoprice"]
+}
